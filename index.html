@@ -1,1 +1,173 @@
-ULTRA CLIENT
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRA CLIENT</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;color:white;background:#050b18;
+min-height:100vh;overflow-x:hidden;
+}
+body:before{
+content:"";position:fixed;inset:0;z-index:-1;
+background:radial-gradient(circle at 20% 20%,#063c8055,transparent 35%),
+radial-gradient(circle at 80% 80%,#005eff33,transparent 35%);
+}
+header{
+padding:22px 7%;display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #087cff55;
+background:#071329ee;position:sticky;top:0;z-index:5;
+}
+.logo{color:#38aaff;font-size:25px;font-weight:900;letter-spacing:2px;text-shadow:0 0 15px #008cff}
+nav a{color:#b9d8ff;text-decoration:none;margin-left:18px;font-size:14px}
+nav a:hover{color:#39aaff}
+main{max-width:1100px;margin:auto;padding:40px 20px}
+.hero{
+text-align:center;padding:55px 20px;border:1px solid #168cff66;
+border-radius:22px;background:linear-gradient(135deg,#0b1c38,#071126);
+box-shadow:0 0 35px #006eff22;animation:appear .8s ease;
+}
+h1{font-size:48px;color:#48adff;text-shadow:0 0 25px #008cff}
+.hero p{color:#a9c5e8;margin:15px 0 25px}
+button{
+background:linear-gradient(135deg,#087cff,#0050c9);
+border:1px solid #55baff;color:white;padding:11px 18px;
+border-radius:9px;cursor:pointer;font-weight:bold;
+box-shadow:0 0 15px #007bff55;transition:.25s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 0 25px #008cffaa}
+section{margin-top:35px;scroll-margin-top:100px}
+.section-title{color:#48adff;margin-bottom:17px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.panel{
+background:linear-gradient(145deg,#102344,#09152b);
+border:1px solid #167cff66;border-radius:15px;padding:22px;
+box-shadow:0 0 18px #006eff16;transition:.25s;animation:appear .7s ease;
+}
+.panel:hover{border-color:#42aaff;box-shadow:0 0 22px #008cff44;transform:translateY(-4px)}
+.panel h3{color:#65baff;margin-bottom:13px}
+.panel p{color:#a9c5e8;margin:9px 0}
+input{
+width:100%;margin:10px 0;padding:10px;background:#061126;
+border:1px solid #168cff88;border-radius:8px;color:white;
+}
+input[type=range]{accent-color:#168cff}
+.stat{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #ffffff12}
+.blue{color:#49adff;font-weight:bold}
+.crosshair{width:40px;height:40px;position:relative;margin:20px auto}
+.crosshair:before,.crosshair:after{content:"";position:absolute;background:#168cff;box-shadow:0 0 10px #168cff}
+.crosshair:before{width:3px;height:35px;left:18px}
+.crosshair:after{height:3px;width:35px;top:16px;left:2px}
+.bar{height:9px;background:#061126;border-radius:20px;margin:8px 0 15px;overflow:hidden}
+.bar span{display:block;height:100%;background:linear-gradient(90deg,#0066ff,#54c5ff);border-radius:20px}
+.keys{display:grid;grid-template-columns:repeat(3,38px);gap:5px;justify-content:center;margin-top:15px}
+.keys span{background:#102b50;border:1px solid #168cff;padding:9px;text-align:center;border-radius:6px}
+.keys .empty{visibility:hidden}
+footer{text-align:center;color:#6684aa;padding:35px}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){
+header{flex-direction:column;gap:15px}
+nav a{margin:0 6px}
+h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🚀 ULTRA CLIENT</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#features">FEATURES</a>
+<a href="#settings">SETTINGS</a>
+</nav>
+</header>
+<main>
+<div class="hero" id="home">
+<h1>ULTRA CLIENT</h1>
+<p>Modern Minecraft Client Design</p>
+<button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">EXPLORE CLIENT</button>
+</div>
+
+<section id="features">
+<h2 class="section-title">CLIENT FEATURES</h2>
+<div class="grid">
+<div class="panel">
+<h3>🎮 PLAY</h3>
+<p>Wersja: Minecraft Java 1.21.4</p>
+<p>Status: <span class="blue">DEMO</span></p>
+<button onclick="alert('To tylko podgląd strony. Gra nie zostanie uruchomiona.')">PLAY</button>
+</div>
+<div class="panel">
+<h3>⚙ RAM SETTINGS</h3>
+<p>RAM: <span id="ramValue">4</span> GB</p>
+<input type="range" min="2" max="8" value="4" oninput="document.getElementById('ramValue').textContent=this.value">
+<p>Ustawienie demonstracyjne</p>
+</div>
+<div class="panel">
+<h3>👤 PLAYER PROFILE</h3>
+<input id="player" placeholder="Nazwa gracza">
+<button onclick="document.getElementById('playerName').textContent=document.getElementById('player').value||'Gracz'">ZAPISZ</button>
+<p>Gracz: <span class="blue" id="playerName">Gracz</span></p>
+</div>
+<div class="panel">
+<h3>📊 HUD</h3>
+<div class="stat"><span>FPS</span><span class="blue">144 DEMO</span></div>
+<div class="stat"><span>CPS</span><span class="blue" id="cps">0</span></div>
+<div class="stat"><span>Ping</span><span class="blue">24 DEMO</span></div>
+<button onclick="clicks++;document.getElementById('cps').textContent=clicks">TEST CPS</button>
+<div class="keys">
+<span class="empty">.</span><span>W</span><span class="empty">.</span>
+<span>A</span><span>S</span><span>D</span>
+</div>
+</div>
+<div class="panel">
+<h3>🎯 CUSTOM CROSSHAIR</h3>
+<div class="crosshair" id="crosshair"></div>
+<p>Rozmiar: <span id="sizeValue">40</span></p>
+<input type="range" min="20" max="70" value="40" oninput="document.getElementById('sizeValue').textContent=this.value;document.getElementById('crosshair').style.transform='scale('+this.value/40+')'">
+</div>
+<div class="panel">
+<h3>🛡 ARMOR STATUS</h3>
+<div class="stat"><span>🪖 Helmet</span><span class="blue">DEMO</span></div>
+<div class="bar"><span style="width:90%"></span></div>
+<div class="stat"><span>🥋 Chestplate</span><span class="blue">DEMO</span></div>
+<div class="bar"><span style="width:80%"></span></div>
+<div class="stat"><span>👖 Leggings</span><span class="blue">DEMO</span></div>
+<div class="bar"><span style="width:75%"></span></div>
+<div class="stat"><span>🥾 Boots</span><span class="blue">DEMO</span></div>
+<div class="bar"><span style="width:85%"></span></div>
+</div>
+</div>
+</section>
+
+<section id="settings">
+<h2 class="section-title">SETTINGS & POTION EFFECTS</h2>
+<div class="grid">
+<div class="panel">
+<h3>⚙ SETTINGS</h3>
+<p>Keystrokes <button onclick="toggle(this)">ON</button></p>
+<p>FPS Counter <button onclick="toggle(this)">ON</button></p>
+<p>Armor Status <button onclick="toggle(this)">ON</button></p>
+<p>Crosshair <button onclick="toggle(this)">ON</button></p>
+</div>
+<div class="panel">
+<h3>🧪 POTION EFFECTS</h3>
+<div class="stat"><span>Speed</span><span class="blue">DEMO</span></div>
+<div class="stat"><span>Strength</span><span class="blue">DEMO</span></div>
+<div class="stat"><span>Night Vision</span><span class="blue">DEMO</span></div>
+<div class="stat"><span>Regeneration</span><span class="blue">DEMO</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer>ULTRA CLIENT © 2026 | VISUAL DEMO</footer>
+<script>
+let clicks=0;
+function toggle(button){
+button.textContent=button.textContent==="ON"?"OFF":"ON";
+}
+</script>
+</body>
+</html>
